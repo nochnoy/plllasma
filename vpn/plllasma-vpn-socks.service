@@ -1,0 +1,12 @@
+[Unit]
+Description=plllasma: SOCKS5-мост (microsocks) внутри netns plllasma-vpn
+After=plllasma-vpn-netns.service
+Requires=plllasma-vpn-netns.service
+
+[Service]
+ExecStart=/usr/local/sbin/plllasma-vpn-run /usr/local/bin/microsocks -i 10.205.0.2 -p 1080
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

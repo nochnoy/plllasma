@@ -41,6 +41,10 @@ db/20??????.sql
 *passwords.php
 *config.php
 
+# Распакованные конфиги OpenVPN hidemy.name (сертификаты и адреса VPN-серверов;
+# код доступа install.sh пишет в /etc/openvpn — вне репозитория)
+vpn/hidemy/
+
 
 
 

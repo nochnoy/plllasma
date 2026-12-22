@@ -45,6 +45,9 @@ mkdir -p attachments-new
 (отдельный сервис youtube-preview больше не нужен):
 - Настройки прокси задаются в `plllasma-passwords.php` (уровнем выше корня сайта):
   `$youtubeProxyHost`, `$youtubeProxyPort`, `$youtubeProxyUser`, `$youtubeProxyPassword`
+- На проде прокси — локальный мост: microsocks на 10.205.0.2:1080 внутри network
+  namespace с WireGuard-туннелем (AmneziaWG) до hidemy.name. Ставится комплектом
+  `vpn/` — полная инструкция в `vpn/README.md`
 - Прокси используется только для запросов к YouTube, остальные запросы идут напрямую
 - Если прокси не настроен, запросы к YouTube идут напрямую (могут не работать из РФ)
 - Проверить можно CLI-тестом: `php scripts/test-youtube-proxy.php <video_id>`

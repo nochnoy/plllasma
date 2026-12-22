@@ -1,0 +1,16 @@
+[Unit]
+Description=plllasma: WireGuard-туннель hidemy.name внутри netns plllasma-vpn
+After=plllasma-vpn-netns.service
+Requires=plllasma-vpn-netns.service
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+# Конфиг — скачанный «Скачать файлом» со страницы WireGuard for Linux кабинета
+# hidemy.name (обфускация AmneziaWG или без неё — install.sh разберётся), DNS-строка
+# из него вырезается: DNS в namespace свой, ставит netns-up.sh
+ExecStart=/usr/local/sbin/plllasma-vpn-wg up
+ExecStop=/usr/local/sbin/plllasma-vpn-wg down
+
+[Install]
+WantedBy=multi-user.target

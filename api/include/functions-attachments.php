@@ -276,10 +276,13 @@ function downloadFile($url, $path) {
 }
 
 // === ПРЯМАЯ ЗАГРУЗКА ПРЕВЬЮ С YOUTUBE ===
-// Раньше этим занимался отдельный Python-сервис (папка youtube-preview),
-// теперь бэкенд ходит на YouTube сам через SOCKS5-прокси.
+// Раньше этим занимался отдельный Python-сервис, теперь бэкенд
+// ходит на YouTube сам через SOCKS5-прокси.
 // Настройки прокси лежат в plllasma-passwords.php (уровнем выше корня сайта):
 //   $youtubeProxyHost, $youtubeProxyPort, $youtubeProxyUser, $youtubeProxyPassword
+// На проде прокси — локальный мост: microsocks на 10.205.0.2:1080 внутри netns
+// с WireGuard-туннелем (AmneziaWG) до hidemy.name. Ставится комплектом vpn/
+// (см. vpn/README.md).
 // ВАЖНО: прокси используется только этими функциями, все остальные запросы идут напрямую.
 
 // Скачивает URL с YouTube через SOCKS5-прокси (если прокси не настроен - напрямую)

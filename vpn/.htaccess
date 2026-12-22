@@ -1,0 +1,3 @@
+# Папка работает только из SSH (`sudo bash vpn/install.sh`): в ней установочные
+# скрипты и systemd-юниты, а в vpn/hidemy/ — приватный ключ туннеля. Наружу не отдавать.
+Require all denied

@@ -1,0 +1,13 @@
+[Unit]
+Description=plllasma: netns plllasma-vpn — сетевая изоляция WireGuard-туннеля до YouTube
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/usr/local/sbin/plllasma-vpn-netns-up
+ExecStop=/usr/local/sbin/plllasma-vpn-netns-down
+
+[Install]
+WantedBy=multi-user.target
